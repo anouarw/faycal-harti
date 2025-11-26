@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fayçal Harti - Psychologue Clinicien à Casablanca</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --teal-50: #f0fdfa; --teal-100: #ccfbf1; --teal-200: #99f6e4;
+            --teal-600: #0d9488; --teal-700: #0f766e; --teal-800: #115e59; --teal-900: #134e4a;
+            --stone-50: #fafaf9; --stone-100: #f5f5f4; --stone-200: #e7e5e4;
+            --stone-400: #a8a29e; --stone-500: #78716c; --stone-600: #57534e;
+            --stone-700: #44403c; --stone-800: #292524; --stone-900: #1c1917;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--stone-50); color: var(--stone-800); line-height: 1.6; }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 1px 3px rgba(0,0,0,0.1); z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { display: flex; align-items: center; gap: 0.6rem; font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--teal-800); font-weight: 600; }
+        .nav-logo img { height: 2.5rem; width: auto; display: block; }
+        .nav-logo-text { color: var(--teal-800); }
+        .nav-links { display: none; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--stone-600); font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--teal-700); }
+        .btn-primary { background: var(--teal-700); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-size: 0.9rem; transition: background 0.3s; }
+        .btn-primary:hover { background: var(--teal-800); }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
+
+        /* Hero */
+        .hero { padding: 8rem 1.5rem 5rem; background: linear-gradient(135deg, var(--teal-800), var(--teal-700), var(--teal-900)); color: white; }
+        .hero-container { max-width: 1200px; margin: 0 auto; display: grid; gap: 3rem; align-items: center; }
+        .hero-subtitle { color: #99f6e4; font-size: 0.875rem; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .hero-title-sub { font-size: 1.125rem; color: #ccfbf1; margin-bottom: 0.5rem; }
+        .hero-desc { color: #ccfbf1; margin-bottom: 2rem; }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .btn-white { background: white; color: var(--teal-800); padding: 0.875rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; transition: background 0.3s; }
+        .btn-white:hover { background: var(--teal-50); }
+        .btn-outline { border: 1px solid #99f6e4; color: white; padding: 0.875rem 1.5rem; border-radius: 0.5rem; text-decoration: none; transition: background 0.3s; }
+        .btn-outline:hover { background: var(--teal-600); }
+        .hero-avatar { width: 16rem; height: 16rem; border-radius: 50%; background: linear-gradient(135deg, var(--teal-600), var(--teal-800)); padding: 0.5rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); margin: 0 auto; overflow: hidden; position: relative; }
+        .hero-avatar::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.28); border-radius: 50%; pointer-events: none; z-index: 2; }
+        .hero-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: relative; z-index: 1; }
+        @media (min-width: 768px) { 
+            .hero-container { grid-template-columns: 1fr 1fr; } 
+            .hero h1 { font-size: 3rem; }
+            .hero-avatar { width: 20rem; height: 20rem; }
+        }
+
+        /* Points forts */
+        .features { padding: 3rem 1.5rem; background: white; }
+        .features-container { max-width: 1200px; margin: 0 auto; display: grid; gap: 2rem; }
+        .feature-card { display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem; background: var(--stone-50); border-radius: 0.75rem; }
+        .feature-icon { color: var(--teal-700); font-size: 1.5rem; }
+        .feature-title { font-weight: 600; color: var(--stone-800); margin-bottom: 0.25rem; }
+        .feature-desc { font-size: 0.875rem; color: var(--stone-600); }
+        @media (min-width: 768px) { .features-container { grid-template-columns: repeat(3, 1fr); } }
+
+        /* Sections communes */
+        section { padding: 5rem 1.5rem; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 1.875rem; color: var(--stone-800); margin-bottom: 1rem; text-align: center; }
+        .section-subtitle { color: var(--stone-600); text-align: center; margin-bottom: 3rem; max-width: 40rem; margin-left: auto; margin-right: auto; }
+
+        /* Approche */
+        .approche { background: var(--stone-50); }
+        .approche-grid { display: grid; gap: 2rem; }
+        .approche-card { background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .approche-card h3 { font-size: 1.25rem; color: var(--teal-800); margin-bottom: 1rem; font-weight: 600; }
+        .approche-card p { color: var(--stone-600); margin-bottom: 1rem; }
+        .approche-list { list-style: none; }
+        .approche-list li { display: flex; align-items: center; gap: 0.5rem; color: var(--stone-700); margin-bottom: 0.5rem; }
+        .approche-list i { color: var(--teal-600); }
+        blockquote { border-left: 4px solid var(--teal-600); padding-left: 1rem; font-style: italic; color: var(--stone-600); }
+        @media (min-width: 768px) { .approche-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        /* Spécialités */
+        .specialites { background: white; }
+        .spec-grid { display: grid; gap: 1.5rem; }
+        .spec-card { background: var(--stone-50); padding: 1.5rem; border-radius: 0.75rem; transition: box-shadow 0.3s; }
+        .spec-card:hover { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .spec-icon { color: var(--teal-700); font-size: 2rem; margin-bottom: 1rem; }
+        .spec-card h3 { font-weight: 600; color: var(--stone-800); margin-bottom: 0.75rem; }
+        .spec-card ul { list-style: none; }
+        .spec-card li { color: var(--stone-600); font-size: 0.875rem; margin-bottom: 0.5rem; }
+        @media (min-width: 768px) { .spec-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .spec-grid { grid-template-columns: repeat(4, 1fr); } }
+
+        /* Parcours */
+        .parcours { background: var(--teal-800); color: white; }
+        .parcours .section-title { color: white; }
+        .parcours-grid { display: grid; gap: 3rem; }
+        .parcours h3 { font-size: 1.25rem; color: #99f6e4; margin-bottom: 1.5rem; font-weight: 600; }
+        .timeline-item { border-left: 2px solid var(--teal-600); padding-left: 1.5rem; margin-bottom: 1.5rem; }
+        .timeline-date { color: #99f6e4; font-size: 0.875rem; }
+        .timeline-title { font-weight: 600; font-size: 1.125rem; }
+        .timeline-sub { color: #99f6e4; }
+        .timeline-sub-sm { color: #99f6e4; font-size: 0.875rem; }
+        .pub-card { background: rgba(13, 148, 136, 0.3); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+        .pub-journal { color: #99f6e4; font-size: 0.875rem; }
+        @media (min-width: 768px) { .parcours-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        /* FAQ */
+        .faq { background: var(--stone-50); }
+        .faq-container { max-width: 48rem; margin: 0 auto; }
+        .faq-item { background: white; border-radius: 0.75rem; margin-bottom: 1rem; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .faq-question { width: 100%; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; background: none; border: none; cursor: pointer; text-align: left; font-weight: 500; color: var(--stone-800); font-size: 1rem; }
+        .faq-question i { color: var(--stone-400); transition: transform 0.3s; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); color: var(--teal-600); }
+        .faq-answer { padding: 0 1.5rem 1.5rem; color: var(--stone-600); display: none; }
+        .faq-item.active .faq-answer { display: block; }
+
+        /* Contact */
+        .contact { background: white; }
+        .contact-grid { display: grid; gap: 3rem; }
+        .contact h2 { font-family: 'Playfair Display', serif; font-size: 1.875rem; color: var(--stone-800); margin-bottom: 1rem; }
+        .contact > .section-container > .contact-grid > div:first-child > p { color: var(--stone-600); margin-bottom: 2rem; }
+        .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-item { display: flex; align-items: center; gap: 1rem; }
+        .contact-icon { width: 3rem; height: 3rem; background: var(--teal-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--teal-700); }
+        .contact-label { font-weight: 500; color: var(--stone-800); }
+        .contact-value { color: var(--stone-600); }
+        .contact-small { color: var(--stone-500); font-size: 0.875rem; }
+        .contact-form { background: var(--stone-100); padding: 2rem; border-radius: 1rem; }
+        .contact-form h3 { font-weight: 600; font-size: 1.25rem; color: var(--stone-800); margin-bottom: 1.5rem; }
+        .form-input { width: 100%; padding: 1rem; border: 1px solid var(--stone-200); border-radius: 0.5rem; margin-bottom: 1rem; font-family: inherit; font-size: 1rem; }
+        .form-input:focus { outline: none; border-color: var(--teal-500); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
+        .form-textarea { resize: vertical; min-height: 100px; }
+        .form-btn { width: 100%; background: var(--teal-700); color: white; padding: 1rem; border: none; border-radius: 0.5rem; font-weight: 500; font-size: 1rem; cursor: pointer; transition: background 0.3s; }
+        .form-btn:hover { background: var(--teal-800); }
+        @media (min-width: 768px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+
+        /* Footer */
+        footer { background: var(--stone-900); color: var(--stone-400); padding: 3rem 1.5rem; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+        .footer-name { font-family: 'Playfair Display', serif; color: white; font-size: 1.125rem; }
+        .footer-title { font-size: 0.875rem; }
+        .footer-copy { font-size: 0.875rem; }
+        @media (min-width: 768px) { .footer-container { flex-direction: row; justify-content: space-between; text-align: left; } }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="Logos/logo-faycal-harti.png" alt="Logo de Fayçal Harti">
+                <span class="nav-logo-text">Fayçal Harti</span>
+            </div>
+            <div class="nav-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#approche">Approche</a>
+                <a href="#specialites">Spécialités</a>
+                <a href="#parcours">Parcours</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="btn-primary">Prendre RDV</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="accueil" class="hero">
+        <div class="hero-container">
+            <div>
+                <p class="hero-subtitle">Psychologue Clinicien & Psychothérapeute</p>
+                <h1 class="serif">Fayçal Harti</h1>
+                <p class="hero-title-sub">Doctorant-Chercheur à l'Université Paris Cité</p>
+                <p class="hero-desc">Une approche thérapeutique moderne, fondée sur les dernières avancées scientifiques, pour vous accompagner vers un mieux-être durable.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-white">Prendre rendez-vous</a>
+                    <a href="#approche" class="btn-outline">Découvrir mon approche</a>
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <img src="Images/portrait-faycal.webp" alt="Portrait de Fayçal Harti">
+            </div>
+        </div>
+    </section>
+
+    <!-- Points forts -->
+    <section class="features">
+        <div class="features-container">
+            <div class="feature-card">
+                <i class="fas fa-graduation-cap feature-icon"></i>
+                <div>
+                    <div class="feature-title">Praticien-Chercheur</div>
+                    <div class="feature-desc">Doctorat en cours à l'Université Paris Cité</div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-heart feature-icon"></i>
+                <div>
+                    <div class="feature-title">Approche Humaine</div>
+                    <div class="feature-desc">Écoute bienveillante et solutions concrètes</div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-award feature-icon"></i>
+                <div>
+                    <div class="feature-title">Méthodes Validées</div>
+                    <div class="feature-desc">Pratique fondée sur les preuves scientifiques</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approche -->
+    <section id="approche" class="approche">
+        <div class="section-container">
+            <h2 class="section-title serif">Mon Approche Thérapeutique</h2>
+            <p class="section-subtitle">Une pratique intégrative, alliant rigueur scientifique et humanité</p>
+            <div class="approche-grid">
+                <div class="approche-card">
+                    <h3>Evidence-Based Practice</h3>
+                    <p>Ma pratique s'appuie sur des méthodes dont l'efficacité a été démontrée par la recherche scientifique. Chaque intervention est choisie en fonction de ce qui fonctionne réellement.</p>
+                    <ul class="approche-list">
+                        <li><i class="fas fa-check-circle"></i> Mentalisation</li>
+                        <li><i class="fas fa-check-circle"></i> Discipline positive</li>
+                        <li><i class="fas fa-check-circle"></i> Approches cognitivo-comportementales</li>
+                    </ul>
+                </div>
+                <div class="approche-card">
+                    <h3>Une Thérapie Orientée Solutions</h3>
+                    <p>Je privilégie une approche directe et efficace. L'objectif n'est pas de multiplier les séances, mais de vous donner les outils pour avancer concrètement dans votre vie.</p>
+                    <blockquote>"Comprendre les états d'esprit derrière les comportements pour mieux les transformer."</blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spécialités -->
+    <section id="specialites" class="specialites">
+        <div class="section-container">
+            <h2 class="section-title serif">Domaines d'Intervention</h2>
+            <p class="section-subtitle">Une expertise particulière auprès des enfants et adolescents, ainsi qu'un accompagnement adulte</p>
+            <div class="spec-grid">
+                <div class="spec-card">
+                    <i class="fas fa-child spec-icon"></i>
+                    <h3>Enfants & Adolescents</h3>
+                    <ul>
+                        <li>Troubles du comportement</li>
+                        <li>Gestion des émotions</li>
+                        <li>Difficultés scolaires</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-hands-holding-child spec-icon"></i>
+                    <h3>Guidance Parentale</h3>
+                    <ul>
+                        <li>Gestion des crises</li>
+                        <li>Communication parent-enfant</li>
+                        <li>Éducation positive</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-seedling spec-icon"></i>
+                    <h3>Développement</h3>
+                    <ul>
+                        <li>Compétences socio-émotionnelles</li>
+                        <li>Confiance en soi</li>
+                        <li>Autonomie</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-users spec-icon"></i>
+                    <h3>Adultes</h3>
+                    <ul>
+                        <li>Anxiété & stress</li>
+                        <li>Problématiques relationnelles</li>
+                        <li>Difficultés affectives</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parcours -->
+    <section id="parcours" class="parcours">
+        <div class="section-container">
+            <h2 class="section-title serif">Formation & Recherche</h2>
+            <div class="parcours-grid">
+                <div>
+                    <h3>Parcours Académique</h3>
+                    <div class="timeline-item">
+                        <p class="timeline-date">En cours - Soutenance 2025</p>
+                        <p class="timeline-title">Doctorat en Psychopathologie</p>
+                        <p class="timeline-sub">Université Paris Cité - Laboratoire LPPS</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Recherche</p>
+                        <p class="timeline-title">Petite enfance & Troubles du comportement</p>
+                        <p class="timeline-sub-sm">Comparaison Vidéo-feedback / Discipline positive</p>
+                    </div>
+                </div>
+                <div>
+                    <h3>Publications Scientifiques</h3>
+                    <div class="pub-card">
+                        <p class="pub-journal">Early Childhood Education Journal</p>
+                        <p>Développement socio-émotionnel de l'enfant</p>
+                    </div>
+                    <div class="pub-card">
+                        <p class="pub-journal">Revue Devenir</p>
+                        <p>Interactions enseignants-élèves</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="section-container">
+            <h2 class="section-title serif">Questions Fréquentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Comment se déroule une première séance ?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">La première consultation est un temps d'échange pour comprendre votre demande, votre histoire et définir ensemble les objectifs de l'accompagnement. Elle dure environ 45 à 60 minutes.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Combien de séances sont nécessaires ?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">Le nombre de séances varie selon chaque personne et sa problématique. Mon approche vise l'efficacité : nous travaillons avec des objectifs clairs, sans prolonger inutilement le suivi.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Consultez-vous les enfants ?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">Oui, j'ai une expertise particulière avec les enfants et adolescents, notamment pour les troubles du comportement et le développement socio-émotionnel.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="section-container">
+            <div class="contact-grid">
+                <div>
+                    <h2 class="serif">Prendre Rendez-vous</h2>
+                    <p>Pour toute demande de consultation, n'hésitez pas à me contacter. Je vous répondrai dans les meilleurs délais.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <p class="contact-label">Cabinet</p>
+                                <p class="contact-value">70 Rue El Kadi Lass, Casablanca 20250</p>
+                                <p class="contact-small">Quartier Maarif / Anfa</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <p class="contact-label">Téléphone</p>
+                                <p class="contact-value">+212 6 00 00 00 00</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <p class="contact-label">Email</p>
+                                <p class="contact-value">contact@faysalharti.ma</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <p class="contact-label">Horaires</p>
+                                <p class="contact-value">Lun - Ven : 9h - 19h</p>
+                                <p class="contact-small">Sur rendez-vous uniquement</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Demande de consultation</h3>
+                    <input type="text" class="form-input" placeholder="Votre nom">
+                    <input type="email" class="form-input" placeholder="Votre email">
+                    <input type="tel" class="form-input" placeholder="Votre téléphone">
+                    <textarea class="form-input form-textarea" placeholder="Votre message"></textarea>
+                    <button class="form-btn">Envoyer ma demande</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <p class="footer-name">Fayçal Harti</p>
+                <p class="footer-title">Psychologue Clinicien & Psychothérapeute</p>
+            </div>
+            <p class="footer-copy">© 2025 - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
